@@ -1,0 +1,38 @@
+[
+  {
+    "id": "e1",
+    "title": "Beginner Web Development Workshop",
+    "description": "New to coding? Come and learn the fundamentals of web development using HTML and CSS in a fun, interactive workshop. No prior experience is required!",
+    "location": "Conference Hall 201, Silicon Valley Tech Hub",
+    "date": "2024-10-18",
+    "image": "images/1.jpg",
+    "isFeatured": false
+  },
+  {
+    "id": "e2",
+    "title": "Global AI & UX Design Summit",
+    "description": "We invite leaders and User Experience (UX) designers to explore how Artificial Intelligence is revolutionizing design. Featuring world-class speakers and interactive sessions.",
+    "location": "New York City Convention Center",
+    "date": "2025-02-10",
+    "image": "images/2.jpg",
+    "isFeatured": true
+  },
+  {
+    "id": "e3",
+    "title": "Stargazing Night and Astronomy Discussion",
+    "description": "Enjoy a quiet evening under the stars. We will observe planets and galaxies through available telescopes, followed by a discussion on the latest astronomical discoveries.",
+    "location": "Remote Desert Observatory, Arizona",
+    "date": "2025-07-30",
+    "image": "images/3.jpg",
+    "isFeatured": true
+  },
+  {
+    "id": "e4",
+    "title": "Mobile App Development Hackathon",
+    "description": "Join us for a 48-hour sprint to build innovative mobile applications. This is a great opportunity to learn, network, and win valuable prizes!",
+    "location": "Innovation Technology Center, London",
+    "date": "2024-11-20",
+    "image": "images/4.jpg",
+    "isFeatured": false
+  }
+]
