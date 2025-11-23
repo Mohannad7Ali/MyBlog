@@ -1,40 +1,44 @@
+/* 1. Imports must always be first */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@300;400;700&display=swap");
+
+/* 2. Tailwind Directives */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto&family=Source+Sans+Pro:wght@300&display=swap");
+/* 3. Variables (Modern "Slate" & "Violet" Palette) */
+:root {
+  /* Slate Greys - Clean, cool, and professional */
+  --color-grey-50: #f8fafc;
+  --color-grey-100: #f1f5f9;
+  --color-grey-200: #e2e8f0;
+  --color-grey-300: #cbd5e1;
+  --color-grey-400: #94a3b8;
+  --color-grey-500: #64748b;
+  --color-grey-600: #475569;
+  --color-grey-700: #334155;
+  --color-grey-800: #1e293b;
+  --color-grey-900: #0f172a; /* Deep dark blue-black for text */
 
-* {
-  box-sizing: border-box;
-}
+  /* Primary: Electric Violet */
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #8b5cf6; /* Main Brand Color */
+  --color-primary-600: #7c3aed;
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
 
-body {
-  --color-grey-50: hsl(265, 55%, 96%);
-  --color-grey-100: hsl(265, 19%, 88%);
-  --color-grey-200: hsl(265, 7%, 70%);
-  --color-grey-300: hsl(265, 6%, 66%);
-  --color-grey-400: hsl(265, 4%, 57%);
-  --color-grey-500: hsl(265, 3%, 53%);
-  --color-grey-600: hsl(265, 4%, 42%);
-  --color-grey-700: hsl(265, 4%, 31%);
-  --color-grey-800: hsl(276, 5%, 20%);
-  --color-grey-900: hsl(280, 5%, 13%);
+  /* Semantic Colors */
+  --color-success-100: #dcfce7;
+  --color-success-500: #22c55e;
+  --color-error-100: #fee2e2;
+  --color-error-500: #ef4444;
 
-  --color-primary-50: #c8b3ce;
-  --color-primary-100: #a07aaa;
-  --color-primary-200: #884c97;
-  --color-primary-300: #843897;
-  --color-primary-400: #732392;
-  --color-primary-500: #5a097a;
-  --color-primary-600: #480264;
-  --color-primary-700: #3d0264;
-
-  --color-success-100: #a2f0bc;
-  --color-success-500: #12bd4b;
-
-  --color-error-100: #f1acc9;
-  --color-error-500: #a10c4a;
-
+  /* Spacing */
   --size-1: 0.25rem;
   --size-2: 0.5rem;
   --size-3: 0.75rem;
@@ -45,24 +49,64 @@ body {
   --size-16: 4rem;
   --size-20: 5rem;
   --size-40: 10rem;
+}
 
+/* 4. Global Resets */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
   margin: 0;
-  background-color: var(--color-grey-500);
-  color: #252525;
+  overflow-x: hidden; /* Prevents accidental horizontal scroll */
+}
+
+body {
+  /* Use the light variable for a clean look, not the dark grey */
+  background-color: var(--color-grey-50);
+  color: var(--color-grey-800);
+
   font-family: "Roboto", sans-serif;
+
+  /* Modern Typography Enhancements */
+  line-height: 1.6; /* Better readability */
+  -webkit-font-smoothing: antialiased; /* Makes fonts look thinner and sharper */
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
 h2,
-h3 {
-  font-family: "Oswald", "Roboto", sans-serif;
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Oswald", sans-serif;
+  color: var(--color-grey-900); /* Darker headings */
+  line-height: 1.2;
+  margin-bottom: var(--size-4);
+  text-transform: uppercase; /* Optional: Looks great with Oswald */
+  letter-spacing: 0.05em; /* Slight spacing for Oswald */
 }
 
 a {
+  color: var(--color-primary-600);
   text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-primary-500);
 }
 
 button {
   font: inherit;
   cursor: pointer;
+}
+
+/* Optional: Selection color (when you highlight text) */
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
 }
