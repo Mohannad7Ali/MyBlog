@@ -1,0 +1,136 @@
+/* Modern Hero Section 
+  Uses variables from styles/globals.css
+*/
+
+.hero {
+  text-align: center;
+  /* Deep, rich gradient background */
+  background: linear-gradient(
+    180deg,
+    var(--color-grey-900),
+    var(--color-grey-800)
+  );
+  /* More breathing room top/bottom */
+  padding: var(--size-16) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Image Container --- */
+.image {
+  width: 300px;
+  height: 300px;
+
+  /* Modern Glow Shadow using the Primary Color */
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--color-grey-700);
+  margin: auto;
+  border: 4px solid var(--color-grey-800); /* Inner ring to separate image from glow */
+
+  /* Initial State for Animation */
+  opacity: 0;
+  transform: scale(0.5);
+  animation: fadeZoomIn 0.8s ease-out forwards;
+}
+
+.image img {
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Hover Effect: Gentle Zoom */
+.image:hover img {
+  transform: scale(1.15);
+}
+
+/* --- Typography --- */
+
+.hero h1 {
+  font-size: var(--size-16); /* 4rem */
+  margin: var(--size-4) 0;
+
+  /* Modern Gradient Text Effect */
+  background: linear-gradient(
+    to right,
+    var(--color-primary-300),
+    var(--color-grey-50)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* Standard property for compatibility */
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.8s ease-out 0.3s forwards; /* 0.3s Delay */
+}
+
+.hero p {
+  font-size: var(--size-6); /* 1.5rem */
+  color: var(--color-grey-300);
+  width: 90%;
+  max-width: 40rem;
+  margin: auto;
+  line-height: 1.8;
+
+  /* --- Wrapped Text Configuration (Standard block behavior) --- */
+  /* The text will now wrap to the next line automatically */
+
+  /* Animation: Reverting to smooth slide-up for wrapped text */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.8s ease-out 0.8s forwards; /* Increased delay to appear after h1 */
+}
+
+/* --- Keyframe Animations --- */
+
+@keyframes fadeZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Removed: typing-erasing Keyframes */
+/* Removed: blink-caret Keyframes */
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .image {
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero h1 {
+    font-size: var(--size-8); /* Smaller heading on mobile */
+  }
+
+  .hero p {
+    font-size: var(--size-5);
+    /* No need for special typing keyframes for mobile */
+    max-width: 90vw;
+  }
+
+  /* Removed: typing-erasing-mobile Keyframes */
+}
