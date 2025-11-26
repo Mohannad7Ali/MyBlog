@@ -1,5 +1,6 @@
 import FeaturedPosts from "@/components/home-page/featured-posts";
 import Hero from "@/components/home-page/hero";
+import { getFeaturedPosts } from "@/lib/posts-util";
 import { Fragment } from "react";
 const posts = [
   {
@@ -54,12 +55,22 @@ const posts = [
     date: "2021-10-30",
   },
 ];
-function HomePage() {
+function HomePage(props) {
+  console.log(props);
   return (
     <Fragment>
       <Hero />
-      <FeaturedPosts posts={posts} />
+      <FeaturedPosts posts={props.posts} />
     </Fragment>
   );
+}
+export async function getStaticProps() {
+  const featuredPosts = getFeaturedPosts();
+  return {
+    props: {
+      posts: featuredPosts,
+    },
+    revalidate: 2000,
+  };
 }
 export default HomePage;
