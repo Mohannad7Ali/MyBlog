@@ -1,9 +1,20 @@
 import PostContent from "@/components/posts/post-detail/post-content";
 import { getPostData, getPostsFiles } from "@/lib/posts-util";
+import { Fragment } from "react";
+import Head from "next/head";
 
 function SinglePostPage({ post }) {
   // Make sure you're passing the `post` object directly to PostContent
-  return <PostContent post={post} />;
+
+  return (
+    <Fragment>
+      <Head>
+        <title>{post.title}</title>
+        <meta name="description" content={post.excerpt} />
+      </Head>
+      <PostContent post={post} />
+    </Fragment>
+  );
 }
 
 export async function getStaticProps(context) {

@@ -25,8 +25,7 @@ async function handler(req, res) {
     let client;
 
     // const connectionString = `mongodb+srv://${process.env.mongodb_username}:${process.env.mongodb_password}@${process.env.mongodb_clustername}.ntrwp.mongodb.net/${process.env.mongodb_database}?retryWrites=true&w=majority`;
-    const connectionString = `mongodb+srv://Mohannad:FynN7kIhCol8A4TJ@cluster0.qcaug9u.mongodb.net/MyBlog?appName=Cluster0`;
-    // mongodb+srv://Mohannad:FynN7kIhCol8A4TJ@cluster0.qcaug9u.mongodb.net/MyBlog?appName=Cluster0
+    const connectionString = process.env.mongodb_connection_string; // mongodb+srv://Mohannad:FynN7kIhCol8A4TJ@cluster0.qcaug9u.mongodb.net/MyBlog?appName=Cluster0
     try {
       client = await MongoClient.connect(connectionString);
     } catch (error) {

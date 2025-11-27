@@ -11,9 +11,9 @@ class MyDocument extends Document {
       <Html lang="en">
         <Head>{/* Place global <link> or <meta> tags here */}</Head>
         <body>
-          <div className="overlay"></div>
           <Main />
           <NextScript />
+          <div className="notif"></div>
         </body>
       </Html>
     );

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, ReactDOM } from "react";
 import styles from "./notification.module.css";
 import NotificationContext from "@/store/notification-context";
 
